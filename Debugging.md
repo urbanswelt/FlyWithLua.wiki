@@ -3,6 +3,7 @@
 2. [Command Line Interface](#cli)
     1. [Real World example](#example)
 3. [Graphical User Interface](#gui)
+<script src="https://gist.github.com/rileythejones/33a000813b048d83550fed06e9c3d088.js"></script>
 
 Sometimes we need a better way to Debug our FWL Scripts i describe 2 easy ways how this can be done.
 
