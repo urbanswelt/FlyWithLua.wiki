@@ -116,7 +116,7 @@ debugger.lua>
 Follow the whole Tutorial.lua from this project to warm up with this CLI Debugger.
 You can set statements, print variables ... everything what you need to debug your script.
 
-#### Real World example<a name="example"></a>
+### Real World example<a name="example"></a>
 
 FLW can not tell us whats going on, we see nothing in detail in our XPLANE log nor information in FlyWithLua_Debug.txt !
 We only see this on our Screen and the Script Name himself.
