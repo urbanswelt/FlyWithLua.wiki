@@ -125,11 +125,11 @@ You can set statements, print variables ... everything what you need to debug yo
 FLW can not tell us whats going on, we see nothing in detail in our XPLANE log nor information in FlyWithLua_Debug.txt !
 We only see this on our Screen and the Script Name himself.
 
-<img src="Debugging.assets/image-20200603201732168.png" alt="image-20200603201732168" width="50"/>
+<img src="Debugging.assets/image-20200603201732168.png" alt="image-20200603201732168" width="150"/>
 
 and this
 
-<img src="Debugging.assets/image-20200603201833862.png" alt="image-20200603201833862" style="zoom:50%;" />
+<img src="Debugging.assets/image-20200603201833862.png" alt="image-20200603201833862" style="zoom:50%;"/>
 
 FlyWithLua_Debug.txt
 
@@ -196,7 +196,7 @@ Enter "n" for:
 > n(ext) => step forward by one line (skipping over functions)  
 
 until we get the line of code where the Script has an issue. HINT --> ( [return] - re-run last command )
-Again our Green and Red Message inside X-Plane ... but we see also we jumpt out in line 45
+Again our Green and Red Message inside X-Plane ... but we see also we jumped out in line 45
 
 ```livescript
 debugger.lua> n
