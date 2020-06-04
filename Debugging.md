@@ -1,3 +1,5 @@
+{{TOC}}
+
 Sometimes we need a better way to Debug our FWL Scripts i describe 2 easy ways how this can be done.
 
 ### Command Line Interface (CLI)
