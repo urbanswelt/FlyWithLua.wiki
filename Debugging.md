@@ -1,6 +1,8 @@
 # Table of contents
 1. [Prerequisite](#Prerequisite)
 2. [Command Line Interface](#cli)
+    1. [Real World example](#example)
+3. [Graphical User Interface](#gui)
 
 Sometimes we need a better way to Debug our FWL Scripts i describe 2 easy ways how this can be done.
 
@@ -114,16 +116,16 @@ debugger.lua>
 Follow the whole Tutorial.lua from this project to warm up with this CLI Debugger.
 You can set statements, print variables ... everything what you need to debug your script.
 
-#### Real World example
+#### Real World example<a name="example"></a>
 
 FLW can not tell us whats going on, we see nothing in detail in our XPLANE log nor information in FlyWithLua_Debug.txt !
 We only see this on our Screen and the Script Name himself.
 
-![image-20200603201732168](Debugging.assets/image-20200603201732168.png)
+<img src="Debugging.assets/image-20200603201732168.png" alt="image-20200603201732168" style="zoom:50%;" />
 
 and this
 
-![image-20200603201833862](Debugging.assets/image-20200603201833862.png)
+<img src="Debugging.assets/image-20200603201833862.png" alt="image-20200603201833862" style="zoom:50%;" />
 
 FlyWithLua_Debug.txt
 
@@ -194,15 +196,15 @@ Again our Green and Red Message inside X-Plane ... but we see also we jumpt out 
 
 ```livescript
 debugger.lua> n
-..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:41 in chunk at	..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:41 in chunk at ..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
 debugger.lua>
-..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:42 in chunk at	..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:42 in chunk at ..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
 debugger.lua>
-..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:43 in chunk at	..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:43 in chunk at ..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
 debugger.lua>
-..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:44 in chunk at	..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:44 in chunk at ..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
 debugger.lua>
-..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:45 in chunk at	..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:45 in chunk at ..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
 debugger.lua>
 ```
 
@@ -265,7 +267,7 @@ Debugger stopped on error in dbg.call(): "error loading module 'toast' from file
 
 After this detail we can inspect our line of Code
 
-![image-20200603225620087](/Users/larsurban/FlyWithLua.wiki/Debugging.assets/image-20200603225620087.png)
+![image-20200603225620087](Debugging.assets/image-20200603225620087.png)
 
 This was a pure Typo in this case inside a Module. --> correct was :
 
@@ -275,4 +277,4 @@ if toast[i] ~= nil then
 
 Both topics were identified within 1 minute ! Without debugger much longer ;-) 
 
-### Graphical User Interface (GUI)
+### Graphical User Interface (GUI)<a name="gui"></a>
