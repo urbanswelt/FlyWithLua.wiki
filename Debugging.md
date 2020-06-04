@@ -17,8 +17,8 @@ Example for MacOS :
 
 ### Command Line Interface (CLI)<a name="cli"></a>
 
-In this example we use a easy and lightweight Solution from [slembcke (Scott Lembcke) · GitHub](https://github.com/slembcke) 
-Copy from this Project https://github.com/slembcke/debugger.lua only debugger.lua into FWL Modules Folder.
+In this example we use a easy and lightweight Solution from [slembcke (Scott Lembcke) · GitHub](https://github.com/slembcke) .  
+Copy from this Project https://github.com/slembcke/debugger.lua only debugger.lua into FWL Modules Folder. 
 
 > Make sure your Script Folder is empty or the Debugger starts , after FWL is loaded (Loading Screen XPLANE)
 
@@ -67,8 +67,8 @@ If we encounter now a "Bug" in our Script, we can see it in our Terminal:
 
 ```livescript
 debugger.lua: Loaded for LuaJIT 2.0.5
-..Resources/plugins/FlyWithLua/Scripts/tutorial.lua:88 in chunk at 
-..Resources/plugins/FlyWithLua/Scripts/tutorial.lua:0
+..Resources/plugins/FlyWithLua/Scripts/tutorial.lua:88 in chunk at    
+..Resources/plugins/FlyWithLua/Scripts/tutorial.lua:0    
 debugger.lua>
 ```
 
@@ -194,15 +194,15 @@ Again our Green and Red Message inside X-Plane ... but we see also we jumpt out 
 
 ```livescript
 debugger.lua> n
-..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:41 in chunk at ..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:41 in chunk at	..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
 debugger.lua>
-..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:42 in chunk at ..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:42 in chunk at	..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
 debugger.lua>
-..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:43 in chunk at ..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:43 in chunk at	..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
 debugger.lua>
-..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:44 in chunk at ..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:44 in chunk at	..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
 debugger.lua>
-..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:45 in chunk at ..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:45 in chunk at	..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
 debugger.lua>
 ```
 
