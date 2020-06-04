@@ -1,5 +1,3 @@
-[TOC]
-
 Sometimes we need a better way to Debug our FWL Scripts i describe 2 easy ways how this can be done.
 
 ### Command Line Interface (CLI)
@@ -63,7 +61,8 @@ If we encounter now a "Bug" in our Script, we can see it in our Terminal:
 
 ```livescript
 debugger.lua: Loaded for LuaJIT 2.0.5
-/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Scripts/tutorial.lua:88 in chunk at /Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Scripts/tutorial.lua:0
+..Resources/plugins/FlyWithLua/Scripts/tutorial.lua:88 in chunk at 
+..Resources/plugins/FlyWithLua/Scripts/tutorial.lua:0
 debugger.lua>
 ```
 
@@ -143,7 +142,8 @@ XPLANE log.txt
 > caught (...) exception
 
 ```livescript
-FlyWithLua Error: Unable to load script file /Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua
+FlyWithLua Error: Unable to load script file 
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua
 ```
 
 Now that we know it is located in script --> xsil_autoupdater.lua , we add our Debug Stuff inside the script ! 
@@ -188,15 +188,15 @@ Again our Green and Red Message inside X-Plane ... but we see also we jumpt out 
 
 ```livescript
 debugger.lua> n
-/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:41 in chunk at /Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:41 in chunk at ..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
 debugger.lua>
-/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:42 in chunk at /Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:42 in chunk at ..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
 debugger.lua>
-/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:43 in chunk at /Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:43 in chunk at ..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
 debugger.lua>
-/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:44 in chunk at /Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:44 in chunk at ..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
 debugger.lua>
-/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:45 in chunk at /Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
+..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:45 in chunk at ..Resources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:0
 debugger.lua>
 ```
 
@@ -227,21 +227,22 @@ We reload our script and starting again with "n(ext)" until we hit something lik
 
 ```livescript
 debugger.lua>
-Debugger stopped on error in dbg.call(): "...esources/plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:49: module 'toast' not found:\
+Debugger stopped on error in dbg.call(): "..plugins/FlyWithLua/Scripts/xsil_autoupdater.lua:49: 
+module 'toast' not found:\
 \9no field package.preload['toast']\
 \9no file './toast.lua'\
 \9no file '/usr/local/share/luajit-2.0.5/toast.lua'\
 \9no file '/usr/local/share/lua/5.1/toast.lua'\
 \9no file '/usr/local/share/lua/5.1/toast/init.lua'\
-\9no file '/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Internals/toast.lua'\
-\9no file '/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Internals/toast/init.lua'\
-\9no file '/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Modules/toast.lua'\
-\9no file '/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Modules/toast/init.lua'\
+\9no file '..Resources/plugins/FlyWithLua/Internals/toast.lua'\
+\9no file '..Resources/plugins/FlyWithLua/Internals/toast/init.lua'\
+\9no file '..Resources/plugins/FlyWithLua/Modules/toast.lua'\
+\9no file '..Resources/plugins/FlyWithLua/Modules/toast/init.lua'\
 \9no file './toast.so'\
 \9no file '/usr/local/lib/lua/5.1/toast.so'\
 \9no file '/usr/local/lib/lua/5.1/loadall.so'\
-\9no file '/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Internals/toast_64.so'\
-\9no file '/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Modules/toast_64.so'"
+\9no file '..Resources/plugins/FlyWithLua/Internals/toast_64.so'\
+\9no file '..Resources/plugins/FlyWithLua/Modules/toast_64.so'"
 ```
 
 Reason for this ? In my case forgot to copy my new Module in our FWL Module Folder ;-)
@@ -252,8 +253,8 @@ Again press "n" with dbg.call in our script
 
 ```livescript
 debugger.lua>
-Debugger stopped on error in dbg.call(): "error loading module 'toast' from file '/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Modules/toast.lua':\
-\9...11 stable/Resources/plugins/FlyWithLua/Modules/toast.lua:81: unexpected symbol near '='"
+Debugger stopped on error in dbg.call(): "error loading module 'toast' from file '..Resources/plugins/FlyWithLua/Modules/toast.lua':\
+\9....plugins/FlyWithLua/Modules/toast.lua:81: unexpected symbol near '='"
 ```
 
 After this detail we can inspect our line of Code
