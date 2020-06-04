@@ -1,38 +1,26 @@
 # Table of contents
-1. [Introduction](#introduction)
-2. [Some paragraph](#paragraph1)
-    1. [Sub paragraph](#subparagraph1)
-3. [Another paragraph](#paragraph2)
-
-## This is the introduction <a name="introduction"></a>
-Some introduction text, formatted in heading 2 style
-
-## Some paragraph <a name="paragraph1"></a>
-The first paragraph text
-
-### Sub paragraph <a name="subparagraph1"></a>
-This is a sub paragraph, formatted in heading 3 style
-
-## Another paragraph <a name="paragraph2"></a>
-The second paragraph text
+1. [Prerequisite](#Prerequisite)
+2. [Command Line Interface](#cli)
 
 Sometimes we need a better way to Debug our FWL Scripts i describe 2 easy ways how this can be done.
 
-### Command Line Interface (CLI)
+### Prerequisite<a name="Prerequisite"></a>
+
+We have to start XPlane from a command-line
+How to is well written here --> https://www.x-plane.com/kb/using-command-line-options/
+
+Example for MacOS :
+
+```bash
+../X-Plane.app/Contents/MacOS/X-Plane --no_fbos
+```
+
+### Command Line Interface (CLI)<a name="cli"></a>
 
 In this example we use a easy and lightweight Solution from [slembcke (Scott Lembcke) · GitHub](https://github.com/slembcke) 
 Copy from this Project https://github.com/slembcke/debugger.lua only debugger.lua into FWL Modules Folder.
 
 > Make sure your Script Folder is empty or the Debugger starts , after FWL is loaded (Loading Screen XPLANE)
-
-Start X-Plane from a command-line, 
-How to is well written here --> https://www.x-plane.com/kb/using-command-line-options/
-
-For MacOS :
-
-```bash
-../X-Plane.app/Contents/MacOS/X-Plane --no_fbos
-```
 
 
 Adapt your own Script like this: (this Text was copied from the project)
