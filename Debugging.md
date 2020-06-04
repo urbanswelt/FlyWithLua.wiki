@@ -10,10 +10,10 @@ Copy from this Project https://github.com/slembcke/debugger.lua only debugger.lu
 Start X-Plane from a command-line, 
 How to is well written here --> https://www.x-plane.com/kb/using-command-line-options/
 
-In OSX like this:
+For MacOS :
 
 ```bash
-larsurban/Volumes/SSD2go\ PKT/X-Plane\ 11\ stable/X-Plane.app/Contents/MacOS/X-Plane --no_fbos
+../X-Plane.app/Contents/MacOS/X-Plane --no_fbos
 ```
 
 
