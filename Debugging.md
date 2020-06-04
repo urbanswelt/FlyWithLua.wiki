@@ -125,11 +125,7 @@ You can set statements, print variables ... everything what you need to debug yo
 FLW can not tell us whats going on, we see nothing in detail in our XPLANE log nor information in FlyWithLua_Debug.txt !
 We only see this on our Screen and the Script Name himself.
 
-<img src="Debugging.assets/image-20200603201732168.png" alt="image-20200603201732168" width="150"/>
-
-and this
-
-<img src="Debugging.assets/image-20200603201833862.png" alt="image-20200603201833862" style="zoom:50%;"/>
+<img src="Debugging.assets/image-20200603201732168.png" alt="image-20200603201732168" width="150"/> and this <img src="Debugging.assets/image-20200603201833862.png" alt="image-20200603201833862" width="150"/>
 
 FlyWithLua_Debug.txt
 
