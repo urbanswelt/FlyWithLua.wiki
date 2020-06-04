@@ -114,11 +114,11 @@ You can set statements, print variables ... everything what you need to debug yo
 FLW can not tell us whats going on, we see nothing in detail in our XPLANE log nor information in FlyWithLua_Debug.txt !
 We only see this on our Screen and the Script Name himself.
 
-![image-20200603201732168](/Users/larsurban/FlyWithLua.wiki/Debugging.assets/image-20200603201732168.png)
+![image-20200603201732168](Debugging.assets/image-20200603201732168.png)
 
 and this
 
-![image-20200603201833862](/Users/larsurban/FlyWithLua.wiki/Debugging.assets/image-20200603201833862.png)
+![image-20200603201833862](Debugging.assets/image-20200603201833862.png)
 
 FlyWithLua_Debug.txt
 
