@@ -1,4 +1,4 @@
-# Table of contents
+## Table of contents
 1. [Prerequisite](#Prerequisite)
 2. [Command Line Interface](#cli)
     1. [Real World example](#example)
@@ -16,6 +16,8 @@ Example for MacOS :
 ```bash
 ../X-Plane.app/Contents/MacOS/X-Plane --no_fbos
 ```
+
+------
 
 ### Command Line Interface (CLI)<a name="cli"></a>
 
@@ -115,6 +117,8 @@ debugger.lua>
 
 Follow the whole Tutorial.lua from this project to warm up with this CLI Debugger.
 You can set statements, print variables ... everything what you need to debug your script.
+
+------
 
 ### Real World example<a name="example"></a>
 
@@ -276,5 +280,7 @@ if toast[i] ~= nil then
 ```
 
 Both topics were identified within 1 minute ! Without debugger much longer ;-) 
+
+------
 
 ### Graphical User Interface (GUI)<a name="gui"></a>
