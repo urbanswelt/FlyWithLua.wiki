@@ -6,7 +6,7 @@ Sometimes we need a better way to Debug our FWL Scripts i describe 2 easy ways h
 
 ### Prerequisite<a name="Prerequisite"></a>
 
-We have to start XPlane from a command-line
+We have to start XPlane from a command-line  
 How to is well written here --> https://www.x-plane.com/kb/using-command-line-options/
 
 Example for MacOS :
