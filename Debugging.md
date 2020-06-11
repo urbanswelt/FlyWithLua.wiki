@@ -1,8 +1,11 @@
 ## Table of contents
 1. [Prerequisite](#Prerequisite)
 2. [Command Line Interface](#cli)
-    1. [Real World example](#example)
+    1. [Real World example](#example1)
 3. [Graphical User Interface](#gui)
+    1. [Zerobrane Studio setup](#zbss)
+        1. [Plugin Installation](#zbsplugin)
+    2. [Real World example](#example2)
 
 Sometimes we need a better way to Debug our FWL Scripts i describe 2 easy ways how this can be done.
 
@@ -120,7 +123,7 @@ You can set statements, print variables ... everything what you need to debug yo
 
 ------
 
-### Real World example<a name="example"></a>
+### Real World example<a name="example1"></a>
 
 FLW can not tell us whats going on, we see nothing in detail in our XPLANE log nor information in FlyWithLua_Debug.txt !
 We only see this on our Screen and the Script Name himself.
@@ -280,3 +283,232 @@ Both topics were identified within 1 minute ! Without debugger much longer ;-)
 ------
 
 ### Graphical User Interface (GUI)<a name="gui"></a>
+
+There are many graphical tools to search for errors.
+I focused on [ZeroBrane Studio](https://studio.zerobrane.com/) for this part. The reason for this is quickly explained.
+It exists for every platform, we don't have to provide anything else in our operating system and it's open source !
+
+After the software is installed we can start debugging immediately.
+We only need to call "[MobDebug](https://studio.zerobrane.com/doc-remote-debugging)" in our script . This is also provided by Zerobrane.
+
+> ZeroBrane Studio supports **remote debugging** that allows to debug arbitrary Lua applications. The application may be running on the same or a different computer from the one running the IDE instance (the debugger is using a socket interface to interact with the application).
+
+It can be found as an example on a MacOS at:
+
+```livescript
+/Applications/ZeroBraneStudio.app/Contents/ZeroBraneStudio/lualibs/mobdebug
+```
+
+We have now two options:
+1. copy the script mobdebug.lua into our modules folder (should happen after every software update)
+
+or
+
+2. we show our script/environment where it is
+
+```lua
+local ZBS = "/Applications/ZeroBraneStudio.app/Contents/ZeroBraneStudio"
+package.path = package.path .. ";" .. ZBS .. "/lualibs/mobdebug/?.lua;"
+local mobdebug = require("mobdebug")
+```
+
+with the last information in our script we can start the Remote debugging.
+This is a example start when the Game + Zerobrane is on the same PC.
+
+```lua
+mobdebug.start()
+```
+
+
+If you start Zerobrane from a other PC in your Network choose this (change ip / domain name to your Environment)
+
+```lua
+mobdebug.start("192.168.8.101")
+```
+
+------
+
+### Zerobrane Studio setup<a name="zbss"></a>
+
+You can extend Zerobrane Studio with useful plugins.
+Download from [ZeroBranePackage](https://github.com/pkulchenko/ZeroBranePackage) the whole Project and follow the Installation. [ARCHIVE AS ZIP](https://github.com/pkulchenko/ZeroBranePackage/archive/master.zip)
+
+#### Plugin Installation<a name="zbsplugin"></a>
+
+To install a plugin, copy its `.lua` file to `ZBS/packages/` or `HOME/.zbstudio/packages/` folder (where `ZBS` is the path to ZeroBrane Studio location and `HOME` is the path specified by the `HOME` environment variable). The first location allows you to have per-instance plugins, while the second allows to have per-user plugins. The second option may also be **preferrable for Mac OSX users** as the `ZBS/packages/` folder may be overwritten during an application upgrade.
+
+Useful ZeroBrane Studio packages:
+
+```lua
+analyzeall.lua
+autodelimitersurroundselection.lua
+autoindent.lua
+autostartdebug.lua
+colourpicker.lua
+documentmap.lua
+highlightselected.lua
+projectsettings.lua
+referencepanel.lua
+striptrailingwhitespace.lua
+syntaxcheckontype.lua
+todoall.lua
+```
+
+When you open Zerobrane Studio for the first time we need some settings that need to be made.
+
+Choose a project folder --> as I work locally I choose the FlyWithLua folder inside plugins.
+Menu --> Project --> Project Directory --> choose
+
+<img src="Debugging.assets/image-20200611142516179.png" alt="image-20200611142516179" width="400"/>
+
+Create Project specific Preferences --> Menu --> Edit --> Preferences --> Settings: Project
+Project specific means, automatic creation inside our project folder **.zbstudio/user.lua** 
+
+```lua
+--[[--
+  Use this file to specify **User** preferences.
+  Review [examples](+/Applications/ZeroBraneStudio.app/Contents/ZeroBraneStudio/cfg/user-sample.lua) or check [online documentation](http://studio.zerobrane.com/documentation.html) for details.
+--]]--
+--https://studio.zerobrane.com/doc-general-preferences#debugger
+
+-- to automatically open files requested during debugging
+editor.autoactivate = true
+
+--enable verbose output
+--debugger.verbose=true
+
+--[[--
+specify how print results should be redirected in the application being debugged (v0.39+). Use 'c' for ‘copying’ (appears in the application output and the Output panel), 'r' for ‘redirecting’ (only appears in the Output panel), or 'd' for ‘default’ (only appears in the application output). This is mostly useful for remote debugging to specify how the output should be redirected.
+--]]--
+debugger.redirect="c"
+
+-- to force execution to continue immediately after starting debugging;
+-- set to `false` to disable (the interpreter will stop on the first line or
+-- when debugging starts); some interpreters may use `true` or `false`
+-- by default, but can be still reconfigured with this setting.
+debugger.runonstart = true
+
+-- FlyWithLua.ini version 2.7.6 build 2018-10-24
+-- Where to search for modules.
+
+-- use this to evaluate your project folder , select the print function / right Mousebutton --> Evaluate in Console
+--print(ide.filetree.projdir)
+--print(ide:GetProject())
+
+ZBSProjDir = "/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua"
+INTERNALS_DIRECTORY = ZBSProjDir .. "/Internals/"
+MODULES_DIRECTORY = ZBSProjDir .. "/Modules/"
+
+package.path = table.concat({
+    package.path,
+    INTERNALS_DIRECTORY .. "?.lua",
+    INTERNALS_DIRECTORY .. "?/init.lua",
+    MODULES_DIRECTORY .. "?.lua",
+    MODULES_DIRECTORY .. "?/init.lua",
+}, ";")
+package.cpath = table.concat({
+    package.cpath,
+    INTERNALS_DIRECTORY .. "?.ext",
+    MODULES_DIRECTORY .. "?.ext",
+}, ";")
+
+-- Produce a correct name pattern for binary modules for OS and architecture.
+-- This resolves clash between OS X and Linux binary modules by requiring "lib"
+-- prefix for Linux ones.
+local library_pattern = "?_64."
+
+if SYSTEM == "IBM" then
+    library_pattern = library_pattern .. "dll"
+elseif SYSTEM == "APL" then
+    library_pattern = library_pattern .. "so"
+else
+    library_pattern = "lib" .. library_pattern .. "so"
+end
+
+package.cpath = package.cpath:gsub("?.ext", library_pattern)
+
+--ZBS Plugin syntaxcheckontype.lua
+syntaxcheckontype = {marker =
+  {ch = wxstc.wxSTC_MARK_CHARACTER+('>'):byte(),
+   fg = {0, 0, 0}, bg = {192, 192, 255}}
+}
+```
+
+Always Save your changes ! Restart Zerobrane and debugging can start.
+
+### Real World example<a name="example2"></a>
+
+we have the same case as in our CLI Debug example, that means first of all we have to prepare our script.
+Open Zerobrane and edit your script.
+
+```lua
+--DEBUG START
+local ZBS = "/Applications/ZeroBraneStudio.app/Contents/ZeroBraneStudio"
+package.path = package.path .. ";" .. ZBS .. "/lualibs/mobdebug/?.lua;"
+local mobdebug = require("mobdebug")
+mobdebug.start()
+--DEBUG END
+```
+
+Second part is to Set a Breakpoint , quit easy with a Mouse click after the Line Number
+<img src="Debugging.assets/image-20200611213028385.png" alt="image-20200611213028385" width="400"/>
+
+Reload all Scripts in FlyWithLua and you will see our Debuger has stopped for us
+<img src="Debugging.assets/image-20200611213855825.png" alt="image-20200611213855825" width="400"/>
+
+We can now navigate in our code
+<img src="Debugging.assets/image-20200611214454047.png" alt="image-20200611214454047" width="350"/>
+
+The Start is always the same with a unknow failure --> Step Over until we see something like this 
+<img src="Debugging.assets/image-20200611215004794.png" alt="image-20200611215004794" width="900"/>
+
+> Couldn't activate file '/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/flywithlua_debug()' for debugging; continuing without it.
+
+This is our Information for something goes wrong , but we have seen our Line of code !
+We can now Inspect this line, we mark the require Statement and click on our rigth Mouse Button --> Evaluate in Console
+
+<img src="Debugging.assets/image-20200611215643610.png" alt="image-20200611215643610" width="800"/>
+
+After we copy now the Module in our Modules Folder --> same again --> restart debug session
+Same Line with problems --> Evaluate in Console
+
+```lua
+local toast = require("toast")
+error loading module 'toast' from file '/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Modules/toast.lua':
+	...11 stable/Resources/plugins/FlyWithLua/Modules/toast.lua:81: unexpected symbol near '='
+	[C]: at 0x010fdbbbe0
+	[C]: in function 'require'
+```
+
+We jump now to our Toast script and change our line 81
+
+```lua
+-- before
+if toast[i] ~== nil then 
+-- after
+if toast[i] ~= nil then
+```
+
+And as always we can also catch with a xpcall and start a debugger session for example
+(function copied from debugger.lua and adapted)
+
+```lua
+-- Works like pcall(), but invokes the debugger on an error.
+function dbg_call(f, ...)
+	return xpcall(f, function(err)
+    require("mobdebug").start()
+    print( "ERROR: ", err )
+		return err
+	end, ...)
+end
+
+
+dbg_call(function()
+	-- Put some buggy code in here:
+    local toast = require("toast")
+end)
+```
+
+Use the Stack and Watch Window for your analysis !
+<img src="Debugging.assets/image-20200611223527193.png" alt="image-20200611223527193" width="400"/>
+
