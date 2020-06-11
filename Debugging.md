@@ -1,11 +1,12 @@
 ## Table of contents
+
 1. [Prerequisite](#Prerequisite)
 2. [Command Line Interface](#cli)
-    1. [Real World example](#example1)
+   1. [Real World example](#example1)
 3. [Graphical User Interface](#gui)
-    1. [Zerobrane Studio setup](#zbss)
-        1. [Plugin Installation](#zbsplugin)
-    2. [Real World example](#example2)
+   1. [Zerobrane Studio setup](#zbss)
+      1. [Plugin Installation](#zbsplugin)
+   2. [Real World example](#example2)
 
 Sometimes we need a better way to Debug our FWL Scripts i describe 2 easy ways how this can be done.
 
@@ -29,26 +30,28 @@ Copy from this Project https://github.com/slembcke/debugger.lua only debugger.lu
 
 > Make sure your Script Folder is empty or the Debugger starts , after FWL is loaded (Loading Screen XPLANE)
 
-
 Adapt your own Script like this: (this Text was copied from the project)
 
 ```lua
 local dbg = require("debugger")
--- Consider enabling auto_where to make stepping through code easier to follow.
+-- Consider enabling auto_where to make stepping through
+-- code easier to follow.
 dbg.auto_where = 2
 
 function foo()
-	-- Calling dbg() will enter the debugger on the next executable line, right before it calls print().
-	-- Once in the debugger, you will be able to step around and inspect things.
-	dbg()
-	print("Woo!")
+    -- Calling dbg() will enter the debugger on the next executable line,
+    -- right before it calls print().
+    -- Once in the debugger, you will be able to step around and 
+    -- inspect things.
+    dbg()
+    print("Woo!")
 
-	-- Maybe you only want to start the debugger on a certain condition.
-	-- If you pass a value to dbg(), it works like an assert statement.
-	-- The debugger only triggers if it's nil or false.
-	dbg(5 == 5) -- Will be ignored
+    -- Maybe you only want to start the debugger on a certain condition.
+    -- If you pass a value to dbg(), it works like an assert statement.
+    -- The debugger only triggers if it's nil or false.
+    dbg(5 == 5) -- Will be ignored
 
-	print("Fooooo!")
+    print("Fooooo!")
 end
 
 foo()
@@ -58,13 +61,15 @@ foo()
 -- Then you can inspect the cause.
 -- (NOTE: dbg.call() expects a function that takes no parameters)
 dbg.call(function()
-	-- Put some buggy code in here:
-	local err1 = "foo" + 5
-	local err2 = (nil).bar
+    -- Put some buggy code in here:
+    local err1 = "foo" + 5
+    local err2 = (nil).bar
 end)
 
--- Lastly, you can override the standard Lua error() and assert() functions if you want:
--- These variations will enter the debugger instead of aborting the program.
+-- Lastly, you can override the standard Lua error() and 
+-- assert() functions if you want:
+-- These variations will enter the debugger instead of aborting 
+-- the program.
 -- dbg.call() is generally more useful though.
 local assert = dbg.assert
 local error = dbg.error
@@ -104,7 +109,7 @@ You can write "w" in your Terminal and press again Enter, you see then the start
 
 ```livescript
 debugger.lua> w
-  83    	(c =  Continue execution)
+  83        (c =  Continue execution)
   84    ]]
   85    end
   86
@@ -229,8 +234,8 @@ local graphics = require("graphics")
 --local toast = require("toast")
 
 dbg.call(function()
-	-- Put some buggy code in here:
-	local toast = require("toast")
+    -- Put some buggy code in here:
+    local toast = require("toast")
 end)
 ```
 
@@ -300,6 +305,7 @@ It can be found as an example on a MacOS at:
 ```
 
 We have now two options:
+
 1. copy the script mobdebug.lua into our modules folder (should happen after every software update)
 
 or
@@ -318,7 +324,6 @@ This is a example start when the Game + Zerobrane is on the same PC.
 ```lua
 mobdebug.start()
 ```
-
 
 If you start Zerobrane from a other PC in your Network choose this (change ip / domain name to your Environment)
 
@@ -378,24 +383,31 @@ editor.autoactivate = true
 --debugger.verbose=true
 
 --[[--
-specify how print results should be redirected in the application being debugged (v0.39+). Use 'c' for ‘copying’ (appears in the application output and the Output panel), 'r' for ‘redirecting’ (only appears in the Output panel), or 'd' for ‘default’ (only appears in the application output). This is mostly useful for remote debugging to specify how the output should be redirected.
+specify how print results should be redirected in 
+the application being debugged (v0.39+). Use 'c' for ‘copying’ 
+(appears in the application output and the Output panel), 
+'r' for ‘redirecting’ (only appears in the Output panel), 
+or 'd' for ‘default’ (only appears in the application output). 
+This is mostly useful for remote debugging to specify how the 
+output should be redirected.
 --]]--
 debugger.redirect="c"
 
 -- to force execution to continue immediately after starting debugging;
--- set to `false` to disable (the interpreter will stop on the first line or
--- when debugging starts); some interpreters may use `true` or `false`
--- by default, but can be still reconfigured with this setting.
+-- set to `false` to disable (the interpreter will stop on the first line
+-- or when debugging starts); some interpreters may use `true` or
+-- `false` by default, but can be still reconfigured with this setting.
 debugger.runonstart = true
 
 -- FlyWithLua.ini version 2.7.6 build 2018-10-24
 -- Where to search for modules.
 
--- use this to evaluate your project folder , select the print function / right Mousebutton --> Evaluate in Console
+-- use this to evaluate your project folder , 
+-- select the print function / right Mousebutton --> Evaluate in Console
 --print(ide.filetree.projdir)
 --print(ide:GetProject())
 
-ZBSProjDir = "/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua"
+local ZBSProjDir = "/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua"
 INTERNALS_DIRECTORY = ZBSProjDir .. "/Internals/"
 MODULES_DIRECTORY = ZBSProjDir .. "/Modules/"
 
@@ -412,9 +424,10 @@ package.cpath = table.concat({
     MODULES_DIRECTORY .. "?.ext",
 }, ";")
 
--- Produce a correct name pattern for binary modules for OS and architecture.
--- This resolves clash between OS X and Linux binary modules by requiring "lib"
--- prefix for Linux ones.
+-- Produce a correct name pattern for binary modules for OS 
+-- and architecture.
+-- This resolves clash between OS X and Linux binary modules 
+-- by requiring "lib" prefix for Linux ones.
 local library_pattern = "?_64."
 
 if SYSTEM == "IBM" then
@@ -475,9 +488,9 @@ Same Line with problems --> Evaluate in Console
 ```lua
 local toast = require("toast")
 error loading module 'toast' from file '/Volumes/SSD2go PKT/X-Plane 11 stable/Resources/plugins/FlyWithLua/Modules/toast.lua':
-	...11 stable/Resources/plugins/FlyWithLua/Modules/toast.lua:81: unexpected symbol near '='
-	[C]: at 0x010fdbbbe0
-	[C]: in function 'require'
+    ...11 stable/Resources/plugins/FlyWithLua/Modules/toast.lua:81: unexpected symbol near '='
+    [C]: at 0x010fdbbbe0
+    [C]: in function 'require'
 ```
 
 We jump now to our Toast script and change our line 81
@@ -495,20 +508,21 @@ And as always we can also catch with a xpcall and start a debugger session for e
 ```lua
 -- Works like pcall(), but invokes the debugger on an error.
 function dbg_call(f, ...)
-	return xpcall(f, function(err)
+    return xpcall(f, function(err)
     require("mobdebug").start()
     print( "ERROR: ", err )
-		return err
-	end, ...)
+        return err
+    end, ...)
 end
 
 
 dbg_call(function()
-	-- Put some buggy code in here:
+    -- Put some buggy code in here:
     local toast = require("toast")
 end)
 ```
 
 Use the Stack and Watch Window for your analysis !
 <img src="Debugging.assets/image-20200611223527193.png" alt="image-20200611223527193" width="400"/>
+
 
